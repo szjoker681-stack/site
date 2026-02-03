@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Global Öneri Sitesi</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:0;
+    background-color: #121212; /* düz arka plan */
+    color:white;
+}
+
+/* Grid sistemi */
+.container {
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+/* Kart tasarımı */
+.card {
+    background: #1e1e1e;
+    border-radius:12px;
+    padding:20px;
+    text-align:center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.7);
+}
+
+/* Butonlar */
+button {
+    padding:10px 20px;
+    margin-top:10px;
+    border:none;
+    border-radius:6px;
+    background:#ff3d3d;
+    font-weight:bold;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+button:hover {
+    background:#ff0000;
+    transform: scale(1.05);
+}
+
+/* Başlıklar */
+h2 { margin:0 0 10px; }
+
+/* Öneri alanı */
+.output { margin-top:10px; white-space: pre-line; font-weight:bold; }
+
+/* Header */
+header{
+    background: #1e1e1e;
+    padding:25px;
+    font-size:28px;
+    text-align:center;
+}
+
+/* Mobil uyum */
+@media(max-width:600px){
+    .container {grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<header>🌐 Global Öneri Sitesi</header>
+
+<div class="container">
+    <!-- Oyun -->
+    <div class="card">
+        <h2>🎮 Oyun Öneri</h2>
+        <button onclick="randomGame()">Oyun Öner</button>
+        <div id="gameOut" class="output"></div>
+    </div>
+
+    <!-- Uygulama -->
+    <div class="card">
+        <h2>📱 Uygulama Öneri</h2>
+        <button onclick="randomApp()">Uygulama Öner</button>
+        <div id="appOut" class="output"></div>
+    </div>
+
+    <!-- Telefon -->
+    <div class="card">
+        <h2>📞 Telefon Öneri</h2>
+        <button onclick="randomPhone()">Telefon Öner</button>
+        <div id="phoneOut" class="output"></div>
+    </div>
+
+    <!-- Laptop -->
+    <div class="card">
+        <h2>💻 Laptop / Tablet Öneri</h2>
+        <button onclick="randomLaptop()">Laptop / Tablet Öner</button>
+        <div id="lapOut" class="output"></div>
+    </div>
+
+    <!-- YouTuber -->
+    <div class="card">
+        <h2>📺 YouTuber / Oyuncu Öneri</h2>
+        <button onclick="randomYT()">Youtuber Öner</button>
+        <div id="ytOut" class="output"></div>
+    </div>
+
+    <!-- Yeni Kategori: Anime / Film -->
+    <div class="card">
+        <h2>🎬 Anime / Film Öneri</h2>
+        <button onclick="randomFilm()">Anime / Film Öner</button>
+        <div id="filmOut" class="output"></div>
+    </div>
+</div>
+
+<script>
+// Rastgele seçim
+function rand(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+// 🕹 Oyunlar
+const games = ["PUBG MOBILE","VALORANT","MINECRAFT","CS2","Red Dead Redemption","MOBILE LEGENDS"];
+function randomGame(){
+    document.getElementById("gameOut").textContent="🎮 "+rand(games);
+}
+
+// 📱 Uygulamalar
+const apps = ["Spotify","TikTok","YouTube","WhatsApp","Trendyol","CapCut","AnyDesk","SnapChat","SpeedTest","Instagram"];
+function randomApp(){
+    document.getElementById("appOut").textContent="📱 "+rand(apps);
+}
+
+// 📞 Telefonlar
+const phones = ["Huawei Nova 10","Huawei P20","iPhone 17","iPhone 15","Samsung S25","Redmi 12","Infinix GT30","Poco X5"];
+function randomPhone(){
+    document.getElementById("phoneOut").textContent="📞 "+rand(phones);
+}
+
+// 💻 Laptop
+const laptops = ["MacBook Air M2","Dell XPS 15","HP Omen 16","Asus ROG Strix","Lenovo Legion 5","Surface Pro 9"];
+function randomLaptop(){
+    document.getElementById("lapOut").textContent="💻 "+rand(laptops);
+}
+
+// 📺 YouTuber
+const youtubers = ["Ethann","Kenji","Xpolee","Barış G","BakiKertenkele31","Sasuke","Coffin","Dwoz"];
+function randomYT(){
+    document.getElementById("ytOut").textContent="📺 "+rand(youtubers);
+}
+
+// 🎬 Anime / Film
+const films = ["Naruto: The Last","Your Name","Spirited Away","Attack on Titan Movie","Demon Slayer Movie"];
+function randomFilm(){
+    document.getElementById("filmOut").textContent="🎬 "+rand(films);
+}
+</script>
+
+</body>
+</html>
